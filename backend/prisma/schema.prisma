@@ -1,0 +1,62 @@
+// Draev Management CRM - Prisma Schema
+// Database: PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// MODELS
+// ============================================
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String   // bcrypt hash
+  firstName String?
+  lastName  String?
+  role      Role     @default(WORKER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  orders    Order[]
+
+  @@map("users")
+}
+
+enum Role {
+  WORKER   // Работник - может создавать и просматривать свои заявки
+  MANAGER  // Менеджер - может просматривать заявки команды и аналитику
+  ADMIN    // Руководитель - полный доступ
+}
+
+model Order {
+  id          Int         @id @default(autoincrement())
+  title       String
+  description String?
+  status      OrderStatus @default(NEW)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  // Relations
+  authorId    Int
+  author      User        @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@map("orders")
+  @@index([authorId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+enum OrderStatus {
+  NEW          // Новая заявка
+  IN_PROGRESS  // В работе
+  COMPLETED    // Завершена
+  CANCELLED    // Отменена
+}

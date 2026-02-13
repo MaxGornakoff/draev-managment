@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #1e242d;
+  background: #f5f2ea;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #f7f0df, #f5f2ea 55%, #ece7dd);
+}
+
+.app {
+  min-height: 100vh;
+  padding: 48px 24px 64px;
+  display: grid;
+  gap: 32px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.app__header {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(30, 36, 45, 0.08);
+}
+
+.app__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  margin: 0 0 12px;
+  color: #7a6f5a;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+}
+
+.app__lead {
+  margin: 0 0 24px;
+  color: #4a5565;
+}
+
+.app__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn--primary {
+  background: #1f4e5f;
+  color: #ffffff;
+  box-shadow: 0 12px 18px rgba(31, 78, 95, 0.2);
+}
+
+.btn--ghost {
+  background: #efe8dc;
+  color: #1f4e5f;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.app__panel {
+  background: #fffaf1;
+  border-radius: 20px;
+  padding: 28px;
+  border: 1px solid #ece0cc;
+}
+
+.panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.panel__badge {
+  background: #f6d7aa;
+  color: #613b0f;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.panel__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.panel__card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 10px 24px rgba(30, 36, 45, 0.08);
+}
+
+.panel__metric {
+  font-size: 2rem;
+  margin: 8px 0 0;
+  color: #1f4e5f;
+}
+
+.panel__note {
+  margin: 20px 0 0;
+  color: #7a6f5a;
+}
+
+@media (max-width: 720px) {
+  .app {
+    padding: 32px 16px 48px;
+  }
+
+  .app__header,
+  .app__panel {
+    padding: 24px;
+  }
+}
